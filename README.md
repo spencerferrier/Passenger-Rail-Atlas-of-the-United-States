@@ -1,0 +1,19 @@
+# Passenger Rail Atlas of the United States
+
+Maps of where Americans can and cannot travel by train, who owns the track, and how the network was built up, cut back, and partly rebuilt.
+
+**Open the atlas:** https://spencerferrier.github.io/Passenger-Rail-Atlas-of-the-United-States/
+
+## Series
+
+- **Series 1: The Operating Network.** The national map and all 11 megaregions. Today's passenger trains: how often they run, who owns the track, and which metros have no train at all.
+- **Series 2: Faster Rail.** Higher-speed and high-speed lines that are running, under construction, planned, or cut, with federal funding risk flagged.
+- **Series 3: Time-Slice Maps.** The network in six economic eras, from the merchant build-out of the 1830s to the reinvestment and contest of 2009 to 2026.
+
+Each plate is one self-contained HTML page with its own as-of date, sources, and colophon. The maps zoom: use the + and − buttons, pinch, or open a map full screen. Each plate prints on one 17 by 11 inch sheet.
+
+## License
+
+Plates, maps, text, and data: CC BY-NC 4.0 (see `LICENSE-content.md`). Code: MIT (see `LICENSE`).
+
+Created by Spencer Ferrier.
