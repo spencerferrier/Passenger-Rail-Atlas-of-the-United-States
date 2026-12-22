@@ -8,8 +8,8 @@ Maps of where Americans can and cannot travel by train, who owns the track, and 
 
 ## Series
 
-- **Series 1: The Operating Network.** The national map and all 11 megaregions. Today's passenger trains: how often they run, who owns the track, and which metros have no train at all. Strip maps follow the long-distance routes between the megaregions, starting with the Empire Builder, Southwest Chief, and Sunset Limited.
-- **Series 2: Faster Rail.** Higher-speed and high-speed lines that are running, under construction, planned, or cut, with federal funding risk flagged. Close-ups cover the Northeast Corridor, Brightline West, and Florida.
+- **Series 1: The Operating Network.** The national map and all 11 megaregions. Today's passenger trains: how often they run, who owns the track, and which metros have no train at all. Strip maps follow the long-distance routes between the megaregions, starting with the Empire Builder, Southwest Chief, and Sunset Limited. Metro plates show who lives near a train and who does not, starting with New York, Chicago, and the San Francisco Bay Area.
+- **Series 2: Faster Rail.** Higher-speed and high-speed lines that are running, under construction, planned, or cut, with federal funding risk flagged. Close-ups cover the Northeast Corridor, California, Brightline West, Florida, Texas, and Cascadia.
 - **Series 3: Time-Slice Maps.** The network in six economic eras, from the merchant build-out of the 1830s to the reinvestment and contest of 2009 to 2026.
 
 Each plate is one self-contained HTML page with its own as-of date, sources, and colophon. The maps zoom: use the + and − buttons, pinch, or open a map full screen. Each plate prints on one 17 by 11 inch sheet.
