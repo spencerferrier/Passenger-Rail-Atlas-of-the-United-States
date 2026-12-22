@@ -50,7 +50,7 @@ There is no build step. Edit a file, reload, and the change is live.
 - No national record dates when each line closed. Closings are spread from 1920 to 2005 and should not be read as the date a particular line was lost.
 - Routes Amtrak dropped are all shown ending in 1979.
 - Past trains use published times where they could be found and estimates between. Each ride says which.
-- Proposed lines run straight between cities. They are not engineered routes.
+- Proposed lines are sketched between cities and bend to stay on land. They are not engineered routes.
 - Hills are drawn six times taller than life. Fine mountain texture, farm fields, and the trees and buildings by the window are illustrated.
 
 ## Sources

@@ -225,10 +225,11 @@ def graph_route(d,way):
         while p[-1]!=s:p.append(pr[p[-1]])
         out+=[A[i] for i in p[::-1]]
     return np.array([p for i,p in enumerate(out) if i==0 or math.dist(p,out[i-1])>1e-6])
+bent=lambda r:[p for s in r['stops'] for p in [(s[2],s[3])]+list(r.get('via',{}).get(s[0],[]))]  # stops plus the bends between them
 for r in PAST+FUTURE+EXTRA:
     W_=[px(s[3],s[2]) for s in r['stops']]
     if r.get('src'):q=graph_route(' '.join(bytip(*x) for x in r['src']),[w for w,s in zip(W_,r['stops'])])
-    else:q=np.array(W_)
+    else:q=np.array([px(b,a) for a,b in bent(r)])
     q=simp(q,.03);d,e=along(q,W_)
     if d[-1]<d[0]:q=q[::-1];d,e=along(q,W_)
     c=cum(q);d[0]=0;d[-1]=c[-1]
@@ -255,7 +256,7 @@ for c,v in extra.items():
     f=first(v['p']);SO[c]=dict(n=v['n'],p=[round(float(x),2) for x in v['p']]);
     if f:SO[c].update(f=f,l=lost(v['p']))
 json.dump(SO,open(f'{OUT}/stations.json','w'),separators=(',',':'),ensure_ascii=False)
-props=[dict(id=r['id'],name=r['name'],pts=[round(float(x),2) for s in r['stops'] for x in px(s[3],s[2])],est=1) for r in FUTURE]
+props=[dict(id=r['id'],name=r['name'],pts=[round(float(x),2) for a,b in bent(r) for x in px(b,a)],est=1) for r in FUTURE]
 fv=rd('feed_info')[0]['feed_version']
 json.dump(dict(feed=fv,rides=idx,miles=RM,proposed=props),open(f'{OUT}/index.json','w'),separators=(',',':'),ensure_ascii=False)
 print(len(idx),'rides',len(SO),'stations; feed',fv)

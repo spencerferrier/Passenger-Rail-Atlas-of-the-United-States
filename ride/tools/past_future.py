@@ -1,4 +1,4 @@
-"""Rides that are not in Amtrak's timetable feed. Stop: code, name, lat, lon, minutes from departure (None = estimated by distance), UTC offset, dwell."""
+"""Rides that are not in Amtrak's timetable feed. via: points the line bends through after a stop, so proposed lines stay on land. Stop: code, name, lat, lon, minutes from departure (None = estimated by distance), UTC offset, dwell."""
 E,CT,MT,PT=-5,-6,-7,-8
 def hm(d,h,m,off,base): return d*1440+h*60+m-off*60-base
 def rel(dep_h,dep_m,off):
@@ -32,7 +32,8 @@ PAST.append(dict(id='floridian-1979',name='The Floridian (1971 to 1979)',era='pa
  stops=[('CHF9','Chicago, IL',41.8787,-87.6394,0,CT),('IDF9','Indianapolis, IN',39.762,-86.159,None,E),('LVL9','Louisville, KY',38.25,-85.77,None,E),('NVL9','Nashville, TN',36.157,-86.785,None,CT),('BHM9','Birmingham, AL',33.512,-86.807,None,CT),('MGM9','Montgomery, AL',32.38,-86.314,None,CT),('DHN9','Dothan, AL',31.223,-85.39,None,CT),('WAY9','Waycross, GA',31.213,-82.36,None,E),('JAX9','Jacksonville, FL',30.366,-81.725,None,E),('ORL9','Orlando, FL',28.526,-81.382,None,E),('MIA9','Miami, FL',25.85,-80.258,2320,E)]))
 FUTURE=[
 dict(id='california-hsr',name='California High-Speed Rail',era='next',year=2035,utc=9*60+480,mins=160,dwell=0,sub='San Francisco to Los Angeles',status='Merced to Bakersfield is under construction. The rest has no construction money, and about $4.2 billion in federal grants was pulled in 2025.',
- est='State law sets a target of 2 hours 40 minutes, nonstop. The line is schematic: straight between cities, not the engineered route.',
+ est='State law sets a target of 2 hours 40 minutes, nonstop. The line is schematic, not the engineered route.',
+ via=dict(SFF=[(37.63,-122.41),(37.568,-122.327),(37.485,-122.235),(37.443,-122.168),(37.394,-122.08)],SJF=[(37.003,-121.567),(37.06,-121.2)],PMF=[(34.44,-118.4),(34.18,-118.36)]),
  stops=[('SFF','San Francisco, CA',37.7766,-122.395,0,PT),('SJF','San Jose, CA',37.33,-121.903,None,PT),('MDF','Madera Junction, CA',36.99,-120.10,None,PT),('FNF','Fresno, CA',36.733,-119.79,None,PT),('BFF','Bakersfield, CA',35.387,-119.02,None,PT),('PMF','Palmdale, CA',34.59,-118.119,None,PT),('LAV','Los Angeles, CA',34.056,-118.237,160,PT)]),
 dict(id='brightline-west',name='Brightline West',era='next',year=2035,utc=10*60+480,mins=130,dwell=2,miles=218,sub='Las Vegas to Southern California',status='Construction has started but is stalled while the company waits on a $6 billion federal loan.',
  est='The company projects about 2 hours 10 minutes. The line is schematic; most of the real one would follow the I-15 median.',
@@ -42,9 +43,11 @@ dict(id='texas-hsr',name='Dallas to Houston High-Speed Rail',era='next',year=203
  stops=[('DAF','Dallas, TX',32.77,-96.805,0,CT),('BVF','Brazos Valley, TX',30.63,-96.05,None,CT),('HOF','Houston, TX',29.79,-95.45,90,CT)]),
 dict(id='cascadia-hsr',name='Cascadia High-Speed Rail',era='next',year=2035,utc=9*60+480,mins=120,dwell=4,sub='Portland to Seattle to Vancouver',status='Planning. Washington State holds a $49.7 million federal grant, with a service plan due about 2028.',
  est='Planners describe about an hour for each half. The line is schematic.',
+ via=dict(PDF=[(45.63,-122.68),(46.14,-122.90),(46.72,-122.95)],OLF=[(47.13,-122.5),(47.235,-122.40),(47.38,-122.23)],SEF=[(47.72,-122.29),(47.96,-122.19),(48.2,-122.2),(48.42,-122.32),(48.6,-122.35)],BGF=[(48.87,-122.6),(48.99,-122.70),(49.1,-122.78),(49.2,-122.88)]),
  stops=[('PDF','Portland, OR',45.529,-122.677,0,PT),('OLF','Olympia area, WA (passing)',47.0,-122.85,None,PT,0),('SEF','Seattle, WA',47.598,-122.33,60,PT),('BGF','Bellingham, WA (passing)',48.75,-122.47,None,PT,0),('VNF','Vancouver, BC',49.274,-123.098,120,PT)]),
 dict(id='midwest-connect',name='Midwest Connect',era='next',year=2035,utc=9*60+360,mins=510,dwell=3,sub='Chicago to Pittsburgh by way of Fort Wayne and Columbus',status='In the federal Corridor ID planning program. No construction money.',
  est='No timetable exists. This ride assumes an average of about 55 mph, a normal pace for an improved conventional line. The line is schematic.',
+ via=dict(CIM=[(41.78,-87.635),(41.725,-87.56),(41.66,-87.49),(41.595,-87.36),(41.532,-87.255),(41.465,-87.06),(41.41,-86.78)]),
  stops=[('CIM','Chicago, IL',41.8787,-87.6394,0,CT),('PLM','Plymouth, IN',41.343,-86.31,None,E),('FWM','Fort Wayne, IN',41.073,-85.14,None,E),('LIM','Lima, OH',40.74,-84.105,None,E),('CMM','Columbus, OH',39.97,-83.0,None,E),('NCM','Newcomerstown area, OH (passing)',40.27,-81.6,None,E,0),('PGM','Pittsburgh, PA',40.444,-79.992,510,E)]),
 dict(id='three-c-d',name='3C+D Corridor',era='next',year=2035,utc=8*60+300,mins=330,dwell=3,miles=250,sub='Cleveland, Columbus, Dayton, Cincinnati',status='Step 1 of the federal Corridor ID program. Ohio turned down a $400 million federal grant for this corridor in 2010.',
  est='No final timetable exists. This ride assumes about 5 hours 30 minutes. The line is schematic.',

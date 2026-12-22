@@ -94,7 +94,7 @@ S={
  ('LVL9','Louisville','A metro area of 1.3 million people has had no regular train since 2003. In 1979 this was its link to Chicago and the Gulf South.','1-2'),
  ('NVL9','Nashville','Union Station opened in 1900. The trains left in 1979, and the building is now a hotel.','3-5'),
  ('MGM9','A hole in the map','When this train ended, no direct line was left between Chicago and the Gulf South through Kentucky and Tennessee. That gap is still open.','3-5')],
-'california-hsr':[('SFF','A line drawn on a map','This ride follows straight lines between cities. The full route has been approved in pieces, but only part has money to build.','2-0'),
+'california-hsr':[('SFF','A line drawn on a map','This ride follows a rough sketch of the route. The full line has been approved in pieces, but only part has money to build.','2-0'),
  ('FNF','What is really being built','Viaducts and bridges are going up in the Central Valley, between Merced and Bakersfield. It is the only true high-speed line under construction with trains planned above 200 mph.','2-0'),
  ('BFF','Mountains ahead','North of Los Angeles the line would need many miles of tunnel through active fault zones. This is the most expensive part, and nobody has paid for it yet.','2-0')],
 'brightline-west':[('LVF','No train to Las Vegas','Amtrak stopped serving Las Vegas in 1997. This private company wants to bring trains back, mostly down the middle of Interstate 15.','1-9'),
