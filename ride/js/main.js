@@ -48,7 +48,7 @@ function frameAll(tilt = .42) {
   world.fit(40, 40, 960, 600, m, tilt);
 }
 function ticket(r, sub) {
-  const b = el('button', 'ticket', `<b>${r.name}</b><i>${sub ?? r.sub ?? `${r.a} to ${r.b}`}</i><span class="m"><span>${r.year === 2026 || r.era === 'next' ? '' : r.year + ' &nbsp; '}${dur(r.mins)}</span><span>${num(r.miles)} miles</span>${r.era === 'now' && r.days < 7 && !/^(acela|hiawatha)/.test(r.id) ? `<span>${r.days} days a week</span>` : ''}</span>${r.status && r.era === 'next' ? `<span class="st">${r.status}</span>` : ''}`);
+  const b = el('button', 'ticket', `<b>${r.name}</b><i>${sub ?? r.sub ?? `${r.a} to ${r.b}`}</i><span class="m"><span>${r.year === 2026 || r.era === 'next' ? '' : r.year + ' &nbsp; '}${dur(r.mins)}</span><span>${num(r.miles)} miles</span>${/^(cardinal|sunset)/.test(r.id) ? `<span>${r.days} days a week</span>` : ''}</span>${r.status && r.era === 'next' ? `<span class="st">${r.status}</span>` : ''}`);
   b.type = 'button'; b.dataset.era = r.era; b.onclick = () => go('ride=' + r.id); return b;
 }
 function counter() {
