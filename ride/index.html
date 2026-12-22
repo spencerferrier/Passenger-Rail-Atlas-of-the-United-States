@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2310161e%27/%3E%3Cpath d=%27M10 4v24M22 4v24M6 9h20M6 16h20M6 23h20%27 stroke=%27%23e0a64a%27 stroke-width=%273%27/%3E%3C/svg%3E"><title>Ride the Passenger Rail Atlas</title>
+<meta name="description" content="Ride American passenger trains of the past, the present and the proposed future, over real terrain and on real timetables.">
+<meta property="og:title" content="Ride the Passenger Rail Atlas"><meta property="og:description" content="Board a train from 1869, today, or a line that does not exist yet. Real terrain, real timetables, 190 years of track."><meta name="theme-color" content="#10161e">
+<link rel="stylesheet" href="css/style.css"><link rel="preload" href="fonts/big-shoulders-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin></head>
+<body data-screen="load">
+<canvas id="map" aria-label="Map of the United States with railroads"></canvas><canvas id="labels" aria-hidden="true"></canvas><canvas id="win" aria-label="View from the train window"></canvas>
+<div id="load"><p>Laying track<span id="pct"></span></p></div>
+
+<main id="office">
+  <header><a class="home" href="../index.html">&lsaquo; Atlas</a><h1>Ride the network</h1><p class="lead">190 years of American passenger trains, over real ground, on real timetables. Pick a train and take a seat.</p></header>
+  <nav class="tabs" role="tablist" aria-label="Choose an era"><button role="tab" data-tab="past">Past</button><button role="tab" data-tab="now">Now</button><button role="tab" data-tab="next">Next</button><button role="tab" data-tab="race">Races</button><button role="tab" data-tab="years">Years</button></nav>
+  <div id="counter" role="tabpanel"></div>
+  <footer><button id="about" type="button">What is real here?</button><span>Created by Spencer Ferrier</span></footer>
+</main>
+
+<section id="ride" aria-label="Your ride">
+  <div id="board"><div class="who"><b id="tname"></b><span id="tline"></span></div><dl><div><dt id="tzl">Local time</dt><dd id="clock"></dd></div><div><dt>Speed</dt><dd><span id="mph"></span> <small>mph</small></dd></div><div class="wide"><dt>Elevation</dt><dd><span id="elev"></span> <small>ft</small></dd></div></dl></div>
+  <article id="card" aria-live="polite"></article>
+  <div id="desk">
+    <div id="yearbox"><label for="ryear">Track around you: <b id="ryl"></b></label><input id="ryear" type="range" min="1830" max="2030" step="1"><ul class="key"><li class="k0">Track in use</li><li class="k1">Track gone</li><li class="k3">Amtrak</li><li class="k4">Dropped by Amtrak</li><li class="k2">Interstate</li><li class="k5">Proposed</li></ul></div>
+    <div id="strip"><div id="ticks" aria-hidden="true"></div><input id="scrub" type="range" min="0" max="1000" step="1" aria-label="Place along the route"></div>
+    <div id="nexts"><span id="nx"></span><span id="left"></span></div>
+    <div id="ctl"><button id="play" class="big" type="button">Pause</button><button id="rate" type="button" aria-label="Trip speed">1&times;</button><div class="seg" role="group" aria-label="View"><button type="button" data-view="follow">Follow</button><button type="button" data-view="window">Window</button><button type="button" data-view="map">Map</button></div><button id="side" type="button">Other side</button><button id="yr" type="button" aria-expanded="false">Years</button><button id="snd" type="button" aria-pressed="false">Sound</button><button id="exit" type="button">Get off</button></div>
+  </div>
+</section>
+
+<section id="race" aria-label="Race"><button class="x" id="rx" type="button">Back</button><h2 id="rt"></h2><p id="rn"></p><p id="rc" class="clk"></p><div id="lanes"></div><div class="row"><button id="rp" class="big" type="button">Pause</button><button id="ra" type="button">Start over</button></div></section>
+
+<section id="years" aria-label="Years"><button class="x" id="yx" type="button">Back</button><p id="ybig" class="clk"></p><h2 id="yt"></h2><p id="yp"></p><p id="ym"></p><input id="yrange" type="range" min="1830" max="2030" step="1" aria-label="Year"><ul class="key"><li class="k0">Track in use</li><li class="k1">Track gone</li><li class="k3">Amtrak</li><li class="k4">Dropped by Amtrak</li><li class="k2">Interstate</li><li class="k5">Proposed</li></ul><div class="row"><button id="yplay" class="big" type="button">Play</button><a id="ylink" target="_blank" rel="noopener">Open the plate</a></div></section>
+
+<dialog id="real"><h2>What is real here?</h2>
+<p><b>Real.</b> Routes, stations and times for today's trains come from Amtrak's own timetable feed (<span id="feed"></span>). Rider counts are Amtrak's for fiscal year 2025. Track by era comes from Jeremy Atack's historical railroad database and federal rail maps. Ground color, city lights and elevation come from NASA images. The sun is placed by the clock, the season and where the train is.</p>
+<p><b>Estimated.</b> Opening years are known only by period, so lines appear at random years within each one. No national record dates when each line closed, so closings are spread evenly from 1920 to 2005. Lines Amtrak dropped are all shown ending in 1979, when the largest cuts came. Past trains note which times are published. Speed is the average between stops, eased at each end. Elevation is read from map cells about three miles wide.</p>
+<p><b>Illustrated.</b> Hills are drawn six times taller than life so they read on the map. The fine texture on mountains, the farm fields, single town lights at night, and the trees, buildings and poles outside the window, are drawn to fit the setting. The far skyline follows real elevation, in coarse steps. Train size on the map is not to scale.</p>
+<p><b>Proposed.</b> Lines that are not built run straight between cities. They are sketches, not engineered routes.</p>
+<form method="dialog"><button class="big">Close</button></form></dialog>
+<script type="module" src="js/main.js"></script></body></html>

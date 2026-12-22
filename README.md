@@ -4,6 +4,8 @@ Maps of where Americans can and cannot travel by train, who owns the track, and 
 
 **Open the atlas:** https://spencerferrier.github.io/Passenger-Rail-Atlas-of-the-United-States/
 
+**Ride the network:** https://spencerferrier.github.io/Passenger-Rail-Atlas-of-the-United-States/ride/
+
 ## Series
 
 - **Series 1: The Operating Network.** The national map and all 11 megaregions. Today's passenger trains: how often they run, who owns the track, and which metros have no train at all.
@@ -11,6 +13,10 @@ Maps of where Americans can and cannot travel by train, who owns the track, and 
 - **Series 3: Time-Slice Maps.** The network in six economic eras, from the merchant build-out of the 1830s to the reinvestment and contest of 2009 to 2026.
 
 Each plate is one self-contained HTML page with its own as-of date, sources, and colophon. The maps zoom: use the + and − buttons, pinch, or open a map full screen. Each plate prints on one 17 by 11 inch sheet.
+
+## Ride the network
+
+The `ride` folder is an interactive companion to the plates. Follow 103 trips in 3D or from a window seat: six historic trains, today's Amtrak routes and Brightline, and six proposed lines. Race trains from different eras, or watch the network grow and shrink by year. See `ride/README.md` for how it works, what is estimated, and how to change it.
 
 ## License
 
