@@ -69,28 +69,38 @@ function counter() {
 async function board(id) {
   const m = await load(id); leave(); const trip = new Trip(m); B.dataset.era = m.era; view = view === 'map' ? 'follow' : view;
   const y0 = m.era === 'next' ? 2030 : m.year;
-  S = { m, trip, t: 0, play: true, rate: 1, y0, year: y0, col: COLOR[m.era], tone: toneFor(m), train: new Train(world, lookFor(m)), stories: (D.text.stories[id] || []).map(s => ({ s: s[0], t: s[1], x: s[2], p: s[3] })), base: m.mins / (110 + m.mins / 14), card: null, side: 1, zoom: 1, spin: 0, seen: -1, lastS: -1, az: null, idle: 0 };
+  S = { m, trip, t: 0, play: true, rate: 1, y0, year: y0, col: COLOR[m.era], tone: toneFor(m), train: new Train(world, lookFor(m)), stories: (D.text.stories[id] || []).map(s => ({ s: s[0], t: s[1], x: s[2], p: s[3] })), base: m.mins / (110 + m.mins / 14), card: null, log: [], recent: null, gone: -99, resume: false, side: 1, zoom: 1, spin: 0, seen: -1, lastS: -1, az: null, idle: 0 };
   if (id.startsWith('coast-starlight')) S.side = id.endsWith('-a') ? 1 : -1; if (id === 'lake-shore-limited-a') S.side = -1; if (id === 'california-zephyr-a' || id === 'century-1938') S.side = -1;
   const line = []; for (let i = 0, k = Math.ceil(trip.len / .6); i <= k; i++) line.push(...trip.soft(trip.len * i / k)); world.setRoute(line, S.col); $('tname').textContent = m.name.replace(/ \(.*/, ''); $('tline').textContent = `${m.a} to ${m.b}${m.era === 'past' ? `, ${m.year}` : m.era === 'next' ? ', proposed' : ''}`;
   const k = $('ticks'); k.textContent = ''; S.bar = el('u'); k.append(S.bar); for (const q of trip.st) { const i = el('i'); i.style.left = q.s / trip.len * 100 + '%'; k.append(i); } for (const q of S.stories) { const i = el('i', 's'); i.style.left = q.s / trip.len * 100 + '%'; k.append(i); }
   $('ryear').value = y0; $('yearbox').classList.remove('on'); $('yr').setAttribute('aria-expanded', false); $('rate').innerHTML = '1&times;'; $('play').textContent = 'Pause';
   screen('ride'); setView(view); const p = trip.at(0), q = trip.at(1); S.az = Math.atan2(q[0] - p[0], -(q[1] - p[1])); Object.assign(world.v, { x: p[0], z: p[1], d: calm ? 30 : 150, az: S.az, tilt: .5 }); sizeDesk(); sound.horn(m.era, m.year);
-  if (m.est || m.status) show({ t: 'About this trip', x: [m.status, m.est].filter(Boolean).join(' ') }, 9);
+  notes(); if (m.est || m.status) tell({ s: -1, t: 'About this trip', x: [m.status, m.est].filter(Boolean).join(' ') }, 12);
 }
 function setView(v) { view = v; B.dataset.view = v; for (const b of document.querySelectorAll('[data-view]')) if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.view === v); S.free = false; if (v === 'map') fitRide(); world.resize(); }
 function box(p) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); c = Math.max(c, p[i]); b = Math.min(b, p[i + 1]); d = Math.max(d, p[i + 1]); } return [a, b, c, d]; }
 function fitRide() { world.fit(...box(S.trip.p), { t: 90, b: $('desk').offsetHeight + (phone() ? 30 : 20), l: 30, r: phone() ? 30 : 60 }, .4); }
 const sizeDesk = () => document.documentElement.style.setProperty('--desk', $('desk').offsetHeight + 'px');
-function show(c, sec) {
-  const k = $('card'); S.card = { ...c, until: sec }; k.innerHTML = `<button class="cx" type="button" aria-label="Close">&times;</button><h3>${c.t}</h3>${c.x ? `<p>${c.x}</p>` : ''}${c.l ? `<ul>${c.l.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}${c.p ? `<a href="${plate(c.p)}" target="_blank" rel="noopener">See Plate ${c.p.replace('-', '.')}</a>` : ''}`;
-  k.querySelector('.cx').onclick = hide; k.classList.add('on');
+// Messages. Each one is kept in S.log, in route order, so it can be opened again. The timer runs only while the train is moving.
+const readTime = c => 6 + (c.x || '').split(' ').length / 2.8;
+function keep(c) { const i = S.log.findIndex(k => k.t === c.t && Math.abs(k.s - c.s) < 1); if (i < 0) { S.log.push(c); S.log.sort((a, b) => a.s - b.s); notes(); } else S.log[i] = c; }
+function tell(c, sec) { keep(c); show(c, sec); }
+function show(c, sec, pin) {
+  const k = $('card'), i = S.log.findIndex(q => q.t === c.t && q.s === c.s), n = S.log.length; S.card = { ...c, until: sec, full: sec, pin }; if (i >= 0) S.recent = S.log[i];
+  k.innerHTML = `<button class="cx" type="button" aria-label="Close">&times;</button><h3>${c.t}</h3>${c.x ? `<p>${c.x}</p>` : ''}${c.l ? `<ul>${c.l.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}${c.p ? `<a href="${plate(c.p)}" target="_blank" rel="noopener">See Plate ${c.p.replace('-', '.')}</a>` : ''}${pin && n > 1 ? `<div class="cn"><button type="button" ${i > 0 ? '' : 'disabled'}>Earlier</button><span>${i + 1} of ${n}</span><button type="button" ${i < n - 1 ? '' : 'disabled'}>Later</button></div>` : ''}${pin ? '' : '<i class="ct"></i>'}`;
+  k.querySelector('.cx').onclick = () => hide(); if (pin && n > 1) { const [a, b] = k.querySelectorAll('.cn button'); a.onclick = () => show(S.log[i - 1], 0, true); b.onclick = () => show(S.log[i + 1], 0, true); } k.classList.add('on'); $('notes').setAttribute('aria-expanded', !!pin);
 }
-function hide() { $('card').classList.remove('on'); if (S.card) S.card = null; }
+function hide(resume = true) { const c = S.card; $('card').classList.remove('on'); S.card = null; $('notes').setAttribute('aria-expanded', false); if (c?.pin && S.resume && resume && !S.over) { S.play = true; $('play').textContent = 'Pause'; } if (c?.pin) S.resume = false; }
+function openNotes() {   // opening the messages stops the train; closing them starts it again if it was moving
+  if (S.card?.pin) return hide(); S.resume = S.play && !S.over; S.play = false; if (!S.over) $('play').textContent = 'Play';
+  show(S.recent || S.log.at(-1) || { s: -2, t: 'No messages yet', x: 'Notes about places and stations collect here as you ride.' }, 0, true);
+}
+function notes() { $('notes').textContent = S.log.length ? `Notes (${S.log.length})` : 'Notes'; }
 function stopCard(q) {
   const s = D.stations[q.code]; if (!s) return; const l = [], now = S.m.era === 'now';
   if (now && s.r) l.push(`${num(s.r)} riders in fiscal 2025`); if (now && s.t) l.push(`${s.t} Amtrak ${s.t === 1 ? 'train' : 'trains'} on a typical weekday`);
   if (s.f && s.f <= S.m.year) l.push(`First track nearby by about ${s.f}`); if (s.l >= 5 && S.m.year > 1950) l.push(`${num(s.l)} miles of track within 25 miles ${S.m.era === 'past' ? 'would be gone by today' : 'are gone'}`);
-  if (l.length) show({ t: s.n, l, stop: true }, 3.6);
+  if (!l.length) return; const c = { s: q.s, t: s.n, l, stop: true }; S.card ? keep(c) : tell(c, 6);
 }
 function ride(dt) {
   const { trip, m } = S; let r = S.play ? S.base * S.rate * (view === 'window' ? .45 : 1) : 0; const c0 = trip.state(S.t);
@@ -98,9 +108,9 @@ function ride(dt) {
   if (S.play && !S.scrub) { const n = Math.min(trip.t1, S.t + r * dt); S.t = c0.stop && c0.i < trip.st.length - 1 && S.t < trip.st[c0.i].dep ? Math.min(n, trip.st[c0.i].dep + 1e-3) : n; }
   const q = trip.state(S.t), p = trip.soft(q.s), f = trip.soft(q.s + .9), b = trip.soft(q.s - .9), h = Math.hypot(f[0] - b[0], f[1] - b[1]) || 1, hx = (f[0] - b[0]) / h, hz = (f[1] - b[1]) / h;
   // cards
-  if (S.card && (S.play || S.card.stop) && (S.card.until -= dt) < 0) hide();
-  if (!S.scrub && !(S.card && !S.card.stop)) { const n = S.stories.find(k => !k.done && k.s <= q.s + .05); if (n) { n.done = true; show(n, 4.5 + n.x.split(' ').length / 3.3); } }
-  if (q.stop && S.seen !== q.i && !S.scrub) { S.seen = q.i; if (q.i > 0 && !S.card && S.trip.st[q.i].s > S.lastS - 1) stopCard(trip.st[q.i]); } if (!q.stop && S.wasStop && q.i > 0) sound.horn(m.era, m.year); S.wasStop = q.stop; S.lastS = q.s;
+  if (S.card && !S.card.pin && S.play && (S.card.until -= dt) < 0) { S.gone = time; hide(); } if (S.card && !S.card.pin) { const b = $('card').querySelector('.ct'); if (b) b.style.width = clamp(S.card.until / S.card.full, 0, 1) * 100 + '%'; }
+  if (!S.scrub && !(S.card && (S.card.pin || !S.card.stop))) { const n = S.stories.find(k => !k.done && k.s <= q.s + .05); if (n) { n.done = true; tell(n, readTime(n)); } }
+  if (q.stop && S.seen !== q.i && !S.scrub) { S.seen = q.i; if (q.i > 0 && S.trip.st[q.i].s > S.lastS - 1) stopCard(trip.st[q.i]); } if (!q.stop && S.wasStop && q.i > 0) sound.horn(m.era, m.year); S.wasStop = q.stop; S.lastS = q.s;
   if (S.t >= trip.t1 && !S.over && !S.card && !S.stories.some(k => !k.done)) { S.over = true; S.play = false; $('play').textContent = 'Ride again'; }
   // light
   const [lon, lat] = lonlat(p[0], p[1]), u = m.utc + S.t - (doy > 70 && doy < 305 && m.year > 1966 ? 60 : 0), [alt, az] = sun(lon, lat, ((u % 1440) + 1440) % 1440, doy); let k = sky(alt); if (view === 'map') k = sky(Math.max(alt, 14));
@@ -171,14 +181,14 @@ function frame(dt) {
 function ui() {
   for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => { tab = b.dataset.tab; counter(); history.replaceState(null, '', '#tab=' + tab); };
   $('about').onclick = () => $('real').showModal(); const home = () => { sound.on && ($('snd').setAttribute('aria-pressed', false), sound.toggle()); go('tab=' + tab); }; $('exit').onclick = $('rx').onclick = $('yx').onclick = home;
-  const play = () => { if (S.over) { S.over = false; S.t = 0; S.lastS = -1; S.seen = -1; S.stories.forEach(s => s.done = false); S.play = true; } else S.play = !S.play; $('play').textContent = S.play ? 'Pause' : 'Play'; }; $('play').onclick = play;
+  const play = () => { if (S.card?.pin) hide(false); if (S.over) { S.over = false; S.log = []; S.recent = null; notes(); S.t = 0; S.lastS = -1; S.seen = -1; S.stories.forEach(s => s.done = false); S.play = true; } else S.play = !S.play; $('play').textContent = S.play ? 'Pause' : 'Play'; if (!S.play && !S.card && S.recent && time - S.gone < 6) show(S.recent, 5); }; $('play').onclick = play; $('notes').onclick = openNotes;
   $('rate').onclick = () => { S.rate = { 1: 2, 2: 4, 4: .5, .5: 1 }[S.rate]; $('rate').innerHTML = (S.rate === .5 ? '&frac12;' : S.rate) + '&times;'; };
   for (const b of document.querySelectorAll('.seg button')) b.onclick = () => setView(b.dataset.view); $('side').onclick = () => { S.side *= -1; }; $('snd').onclick = () => $('snd').setAttribute('aria-pressed', sound.toggle());
   $('yr').onclick = () => { const o = $('yearbox').classList.toggle('on'); $('yr').setAttribute('aria-expanded', o); sizeDesk(); if (view === 'map') fitRide(); }; $('ryear').oninput = e => { S.year = +e.target.value; };
-  const sc = $('scrub'); sc.oninput = () => { S.scrub = true; S.over = false; S.t = S.trip.timeAt(sc.value / 1000 * S.trip.len); $('play').textContent = S.play ? 'Pause' : 'Play'; if (S.card) hide(); }; sc.onchange = () => { S.scrub = false; const s = S.trip.state(S.t).s; S.lastS = s; S.stories.forEach(k => k.done = k.s < s - 1.5); const n = S.stories.find(k => Math.abs(k.s - s) < S.trip.len * .012); if (n) { n.done = true; show(n, 4.5 + n.x.split(' ').length / 3.3); } };
+  const sc = $('scrub'); sc.oninput = () => { S.scrub = true; S.over = false; S.t = S.trip.timeAt(sc.value / 1000 * S.trip.len); $('play').textContent = S.play ? 'Pause' : 'Play'; if (S.card) hide(false); }; sc.onchange = () => { S.scrub = false; const s = S.trip.state(S.t).s; S.lastS = s; S.stories.forEach(k => k.done = k.s < s - 1.5); const n = S.stories.find(k => Math.abs(k.s - s) < S.trip.len * .012); if (n) { n.done = true; tell(n, readTime(n)); } };
   $('rp').onclick = () => { if (S.t >= S.max) { S.t = 0; S.play = true; } else S.play = !S.play; $('rp').textContent = S.play ? 'Pause' : 'Play'; }; $('ra').onclick = () => { S.t = 0; S.play = true; $('rp').textContent = 'Pause'; };
   $('yplay').onclick = () => { if (S.year >= 2030) S.year = 1830; S.play = !S.play; $('yplay').textContent = S.play ? 'Pause' : 'Play'; }; $('yrange').oninput = e => { S.year = +e.target.value; S.play = false; $('yplay').textContent = 'Play'; };
-  addEventListener('keydown', e => { if (e.target.matches('input,select,textarea,button,a') && e.key !== 'Escape' || $('real').open) return; if (e.key === ' ') { e.preventDefault(); ({ ride: $('play'), race: $('rp'), years: $('yplay') })[mode]?.click(); } if (e.key === 'Escape' && mode !== 'office') home(); if (mode === 'ride' && '123'.includes(e.key)) setView(['follow', 'window', 'map'][e.key - 1]); });
+  addEventListener('keydown', e => { if (e.target.matches('input,select,textarea,button,a') && e.key !== 'Escape' || $('real').open) return; if (e.key === ' ') { e.preventDefault(); ({ ride: $('play'), race: $('rp'), years: $('yplay') })[mode]?.click(); } if (e.key === 'Escape' && mode !== 'office') home(); if (mode === 'ride' && e.key === 'n') openNotes(); if (mode === 'ride' && '123'.includes(e.key)) setView(['follow', 'window', 'map'][e.key - 1]); });
   new ResizeObserver(sizeDesk).observe($('desk'));
   addEventListener('resize', () => { if (mode === 'office' || mode === 'years') frameAll(); if (mode === 'ride') { sizeDesk(); if (view === 'map' && !S.free) fitRide(); } });
   document.addEventListener('visibilitychange', () => { if (sound.on && sound.x) document.hidden ? sound.x.suspend() : sound.x.resume(); });

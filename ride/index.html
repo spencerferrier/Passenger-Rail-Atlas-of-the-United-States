@@ -3,7 +3,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2310161e%27/%3E%3Cpath d=%27M10 4v24M22 4v24M6 9h20M6 16h20M6 23h20%27 stroke=%27%23e0a64a%27 stroke-width=%273%27/%3E%3C/svg%3E"><title>Ride the Passenger Rail Atlas</title>
 <meta name="description" content="Ride American passenger trains of the past, the present and the proposed future, over real terrain and on real timetables.">
 <meta property="og:title" content="Ride the Passenger Rail Atlas"><meta property="og:description" content="Board a train from 1869, today, or a line that does not exist yet. Real terrain, real timetables, 190 years of track."><meta name="theme-color" content="#10161e">
-<link rel="stylesheet" href="css/style.css"><link rel="preload" href="fonts/big-shoulders-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin></head>
+<link rel="stylesheet" href="css/style.css?v=2"><link rel="preload" href="fonts/big-shoulders-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin></head>
 <body data-screen="load">
 <canvas id="map" aria-label="Map of the United States with railroads"></canvas><canvas id="labels" aria-hidden="true"></canvas><canvas id="win" aria-label="View from the train window"></canvas>
 <div id="load"><p>Laying track<span id="pct"></span></p></div>
@@ -22,7 +22,7 @@
     <div id="yearbox"><label for="ryear">Track around you: <b id="ryl"></b></label><input id="ryear" type="range" min="1830" max="2030" step="1"><ul class="key"><li class="k0">Track in use</li><li class="k1">Track gone</li><li class="k3">Amtrak</li><li class="k4">Dropped by Amtrak</li><li class="k2">Interstate</li><li class="k5">Proposed</li></ul></div>
     <div id="strip"><div id="ticks" aria-hidden="true"></div><input id="scrub" type="range" min="0" max="1000" step="1" aria-label="Place along the route"></div>
     <div id="nexts"><span id="nx"></span><span id="left"></span></div>
-    <div id="ctl"><button id="play" class="big" type="button">Pause</button><button id="rate" type="button" aria-label="Trip speed">1&times;</button><div class="seg" role="group" aria-label="View"><button type="button" data-view="follow">Follow</button><button type="button" data-view="window">Window</button><button type="button" data-view="map">Map</button></div><button id="side" type="button">Other side</button><button id="yr" type="button" aria-expanded="false">Years</button><button id="snd" type="button" aria-pressed="false">Sound</button><button id="exit" type="button">Get off</button></div>
+    <div id="ctl"><button id="play" class="big" type="button">Pause</button><button id="rate" type="button" aria-label="Trip speed">1&times;</button><div class="seg" role="group" aria-label="View"><button type="button" data-view="follow">Follow</button><button type="button" data-view="window">Window</button><button type="button" data-view="map">Map</button></div><button id="side" type="button">Other side</button><button id="yr" type="button" aria-expanded="false">Years</button><button id="notes" type="button" aria-expanded="false" aria-controls="card">Notes</button><button id="snd" type="button" aria-pressed="false">Sound</button><button id="exit" type="button">Get off</button></div>
   </div>
 </section>
 
@@ -36,4 +36,4 @@
 <p><b>Illustrated.</b> Hills are drawn six times taller than life so they read on the map. The fine texture on mountains, the farm fields, single town lights at night, and the trees, buildings and poles outside the window, are drawn to fit the setting. The far skyline follows real elevation, in coarse steps. Train size on the map is not to scale.</p>
 <p><b>Proposed.</b> Lines that are not built are drawn as rough sketches between cities, not engineered routes.</p>
 <form method="dialog"><button class="big">Close</button></form></dialog>
-<script type="module" src="js/main.js"></script></body></html>
+<script type="module" src="js/main.js?v=2"></script></body></html>
