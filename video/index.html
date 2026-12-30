@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video preview</title>
+<style>
+@font-face{font-family:"Big Shoulders";src:url(../ride/fonts/big-shoulders-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Public Sans";src:url(../ride/fonts/public-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+body{margin:0;background:#05080c;color:#eef2f6;font:16px "Public Sans",sans-serif;display:flex;flex-direction:column;height:100vh}
+#stage{flex:1;min-height:0;display:grid;place-items:center;padding:12px}canvas{max-width:100%;max-height:100%;min-height:0}
+#bar{display:flex;gap:12px;align-items:center;padding:12px 16px}#bar input{flex:1}button,select{font:inherit;min-height:40px;padding:0 14px}output{min-width:4em}
+</style>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="bar"><button id="play">Play</button><input id="t" type="range" min="0" step="0.0333" aria-label="Time"><output id="o"></output>
+<select id="f" aria-label="Format"><option value="vertical">Vertical</option><option value="wide">Wide</option></select></div>
+<script src="config.js"></script><script src="data.js"></script><script src="scene.js"></script>
+<script>
+const $ = i => document.getElementById(i), sound = new Audio(CONFIG.audio); let s, t = 0, on = false, last = 0;
+const show = () => { s.draw(t); $('t').value = t; $('o').textContent = t.toFixed(1) + ' s'; };
+const load = () => { s = makeScene($('c'), $('f').value, .5); show(); };
+const run = n => { if (!on) return; t += (n - last) / 1000; last = n; if (t >= CONFIG.length) { t = 0; stop(); } show(); requestAnimationFrame(run); };
+const stop = () => { on = false; sound.pause(); $('play').textContent = 'Play'; };
+$('t').max = CONFIG.length - 1 / CONFIG.fps; $('f').onchange = load; $('t').oninput = e => { t = +e.target.value; sound.currentTime = t; show(); };
+$('play').onclick = () => { if (on) return stop(); on = true; last = performance.now(); $('play').textContent = 'Pause'; sound.currentTime = t; sound.play().catch(() => {}); requestAnimationFrame(run); };
+if (!location.hash) fontsReady().then(load);
+</script></html>

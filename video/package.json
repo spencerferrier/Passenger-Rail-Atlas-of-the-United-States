@@ -1,0 +1,7 @@
+{
+  "name": "rail-atlas-video",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "preview": "node render.js --preview", "render": "node render.js" },
+  "dependencies": { "playwright": "1.63.0" }
+}
