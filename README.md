@@ -6,6 +6,8 @@ Maps of where Americans can and cannot travel by train, who owns the track, and 
 
 **Ride the network:** https://spencerferrier.github.io/Passenger-Rail-Atlas-of-the-United-States/ride/
 
+**Steuben by Rail:** https://spencerferrier.github.io/Passenger-Rail-Atlas-of-the-United-States/steuben/
+
 ## Series
 
 - **Series 1: The Operating Network.** The national map and all 11 megaregions. Today's passenger trains: how often they run, who owns the track, and which metros have no train at all. Strip maps follow the long-distance routes between the megaregions, starting with the Empire Builder, Southwest Chief, and Sunset Limited. Metro plates show who lives near a train and who does not, starting with New York, Chicago, and the San Francisco Bay Area.
@@ -17,6 +19,10 @@ Each plate is one self-contained HTML page with its own as-of date, sources, and
 ## Ride the network
 
 The `ride` folder is an interactive companion to the plates. Follow 103 trips in 3D or from a window seat: six historic trains, today's Amtrak routes and Brightline, and six proposed lines. Race trains from different eras, or watch the network grow and shrink by year. See `ride/README.md` for how it works, what is estimated, and how to change it.
+
+## Steuben by Rail
+
+The `steuben` folder is a closer look at one place. Ride four historic railways across Steuben County, Indiana, in 1909, 1913, 1916, and 1944. The About button on the page says what comes from records and what is drawn to suit the time. The historical photographs in `steuben/photos` keep their own rights and are not covered by the license below.
 
 ## License
 

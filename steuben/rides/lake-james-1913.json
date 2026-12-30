@@ -1,0 +1,227 @@
+{
+  "title": "The Lake James Cars, 1913",
+  "menu": "Angola to Lake James",
+  "line": "Lake James electric railway",
+  "date": "Summer 1913",
+  "train": "Electric car",
+  "railroad": "Angola Light and Power",
+  "lead": "Leave the public square for the beach, not quite four miles out.",
+  "timed": false,
+  "speed": 13,
+  "season": "summer",
+  "kind": "trolley",
+  "ground": "ground-1910.jpg",
+  "distance": 1150,
+  "turn": 2.45,
+  "rates": {
+    "above": 6,
+    "beside": 3,
+    "seat": 3
+  },
+  "stops": [
+    {
+      "name": "Hotel Hendry",
+      "mile": 0.03
+    },
+    {
+      "name": "Railroad crossing",
+      "jackson": true,
+      "at": [
+        -467,
+        930
+      ]
+    },
+    {
+      "name": "Road 100 North",
+      "at": [
+        -1370,
+        -700
+      ]
+    },
+    {
+      "name": "Road 200 North",
+      "at": [
+        -1560,
+        -2300
+      ]
+    },
+    {
+      "name": "Lake James",
+      "at": [
+        -2041,
+        -4080
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "square",
+      "stop": "Hotel Hendry",
+      "plus": 0,
+      "title": "From the public square",
+      "text": "The electric cars have run from Angola to Lake James since July 14, 1904. Sims, who wrote the town’s story, says the idea came from men in a neighboring city.",
+      "photo": null
+    },
+    {
+      "id": "plant",
+      "stop": "Railroad crossing",
+      "plus": -0.12,
+      "title": "Light, water, and a ride",
+      "text": "The cars cross the Lake Shore tracks and pass the light plant. One company runs the cars, makes the power, and pumps the city’s water.",
+      "photo": null
+    },
+    {
+      "id": "car",
+      "stop": "Railroad crossing",
+      "plus": 0.38,
+      "title": "Open on both sides",
+      "text": "Car number 3 is made for summer, with benches across it and no walls. The railway also has a closed car, a trailer, and two work cars.",
+      "photo": {
+        "file": "photos/lake-james-car-3.jpg",
+        "alt": "Car number 3 in front of Stiefel’s store in Angola, with conductor Robert Carson.",
+        "credit": "The 1955 History of Steuben County, Indiana.",
+        "focus": "40% 60%"
+      }
+    },
+    {
+      "id": "center",
+      "stop": "Railroad crossing",
+      "plus": 0.85,
+      "title": "What is left of Center Lake",
+      "text": "In 1876 Center Lake was one lake. By 1889 ditches had cut it down to meadow and tamarack swamp.",
+      "photo": null
+    },
+    {
+      "id": "riders",
+      "stop": "Road 100 North",
+      "plus": 0.05,
+      "title": "45,492 riders",
+      "text": "That is how many people ride in 1913. It comes to about three rides for every person in the county.",
+      "photo": null
+    },
+    {
+      "id": "boat",
+      "stop": "Road 100 North",
+      "plus": 0.33,
+      "title": "From Fort Wayne to the cottage door",
+      "text": "People from Fort Wayne take the Lake Shore to Angola, this car to Paltytown, and a boat to their cottages.",
+      "photo": null
+    },
+    {
+      "id": "valley",
+      "stop": "Road 100 North",
+      "plus": 0.62,
+      "title": "Across the Valley Line",
+      "text": "The St. Joseph Valley Railway has crossed here since 1907. It carries people across the county. These cars carry them to the water.",
+      "photo": null
+    },
+    {
+      "id": "lots",
+      "stop": "Road 200 North",
+      "plus": 0.25,
+      "title": "A lot for fifty dollars",
+      "text": "A lot at Paltytown sold for $50 in 1901, before the cars came. By 1912 there were more than four hundred lots around Lake James.",
+      "photo": null
+    },
+    {
+      "id": "fare",
+      "stop": "Road 200 North",
+      "plus": 0.68,
+      "title": "Twelve trips on Sunday",
+      "text": "In 1904, the first summer, the cars made six round trips a day, seven on Saturday, and twelve on Sunday. A round trip cost twenty-five cents.",
+      "photo": null
+    }
+  ],
+  "end": {
+    "id": "end",
+    "title": "You are at Lake James",
+    "text": "Paltytown has a hotel, a dance pavilion, and boats for hire. The last cars ran in the fall of 1918. The grounds later became a church camp.",
+    "photo": null
+  },
+  "lakes": [
+    {
+      "name": "Lake James",
+      "at": [
+        -2063,
+        -5683
+      ]
+    },
+    {
+      "name": "Crooked Lake",
+      "at": [
+        -4309,
+        -3203
+      ]
+    },
+    {
+      "name": "Center Lake",
+      "at": [
+        -950,
+        -850
+      ]
+    },
+    {
+      "name": "Fox Lake",
+      "at": [
+        -1985,
+        1911
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "text": "Jackson line",
+      "at": [
+        640,
+        -1800
+      ],
+      "up": 10
+    },
+    {
+      "text": "Valley Line",
+      "at": [
+        -2700,
+        -3500
+      ],
+      "up": 10
+    },
+    {
+      "text": "Valley Line depot",
+      "at": "valley",
+      "up": 18
+    }
+  ],
+  "props": [
+    {
+      "kind": "hotel",
+      "stop": "Lake James",
+      "along": -35,
+      "off": 26
+    },
+    {
+      "kind": "pavilion",
+      "stop": "Lake James",
+      "along": -12,
+      "off": -26
+    },
+    {
+      "kind": "plant",
+      "stop": "Railroad crossing",
+      "along": 130,
+      "off": -26
+    }
+  ],
+  "about": [
+    "A schedule of 1904 gives the number of trips but no times, so the ride shows miles and gives no clock. The car’s speed is a guess.",
+    "The track follows the county atlas of 1912, moved onto the old bank where it still shows beside Center Lake. The two road stops carry today’s road names. Hills come from today’s elevation maps and are drawn twice as tall as life. Lakes are drawn as they were about 1910. Country roads and farmhouses follow the county atlas of 1880.",
+    "The car follows a photograph of car number 3, printed in the 1955 county history. Its color is a guess. The fields, trees, barns, and town buildings are drawn to suit the time, not from records. So are the light plant, the hotel, and the dance pavilion."
+  ],
+  "sources": [
+    "<i>21Alive News</i>. 2022. “21Country: The Lake James Electric Railway.”",
+    "Cline, Dean. 1955. “The Trolley to Paltytown.” In <i>The 1955 History of Steuben County, Indiana</i>, edited by Harvey W. Morley.",
+    "Dryer, Charles R. 1889. “Report Upon the Geology of Steuben County.” In the annual report of the State Geologist of Indiana.",
+    "<i>KPC News</i>. n.d. “Lake James Railway Inspires New Book.”",
+    "Sims, Newell LeRoy. 1912. <i>A Hoosier Village</i>. New York: Columbia University.",
+    "Steuben County atlas. 2026. Map data and local histories gathered by Spencer Ferrier."
+  ]
+}

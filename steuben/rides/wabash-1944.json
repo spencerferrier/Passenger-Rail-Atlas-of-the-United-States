@@ -1,0 +1,160 @@
+{
+  "title": "The Gary Local, 1944",
+  "menu": "Helmer to Hamilton",
+  "line": "Wabash Railroad",
+  "date": "Monday, October 30, 1944",
+  "train": "Mixed train",
+  "railroad": "Wabash Railroad",
+  "lead": "Ride behind the freight cars across the south of the county, on the railroad’s own timetable.",
+  "start": "10:43",
+  "timed": true,
+  "season": "october",
+  "kind": "mixed",
+  "ground": "ground-1940.jpg",
+  "rates": {
+    "above": 10,
+    "beside": 6,
+    "seat": 3
+  },
+  "stops": [
+    {
+      "name": "Helmer",
+      "at": [
+        -13879,
+        12860
+      ],
+      "minute": 0,
+      "depotSide": "left"
+    },
+    {
+      "name": "Ashley-Hudson",
+      "after": 5.1,
+      "minute": 13,
+      "depotSide": "left"
+    },
+    {
+      "name": "Hamilton",
+      "after": 8.2,
+      "minute": 33,
+      "depotSide": "left"
+    }
+  ],
+  "cards": [
+    {
+      "id": "mixed",
+      "stop": "Helmer",
+      "plus": 0,
+      "title": "Freight cars, and a seat",
+      "text": "This is a mixed train. It hauls freight and takes passengers along. It runs from Gary, Indiana, to Montpelier, Ohio, every day but Sunday.",
+      "photo": null
+    },
+    {
+      "id": "helmer",
+      "stop": "Helmer",
+      "plus": 1.3,
+      "title": "A village the railroad made",
+      "text": "Helmer came with the Wabash in 1892. Its school closed in the late 1930s.",
+      "photo": null
+    },
+    {
+      "id": "onions",
+      "stop": "Helmer",
+      "plus": 2.9,
+      "title": "Onion country",
+      "text": "The county grew 1,180 acres of onions in 1929. Most hired farm hands worked the onion fields in summer.",
+      "photo": null
+    },
+    {
+      "id": "station",
+      "stop": "Ashley-Hudson",
+      "plus": -0.7,
+      "title": "One station for two towns",
+      "text": "Hudson was here first, under the name North Benton. Ashley was laid out on July 18, 1892, for the railroad. They share this station.",
+      "photo": null
+    },
+    {
+      "id": "shops",
+      "stop": "Ashley-Hudson",
+      "plus": 0.8,
+      "title": "When the shops slowed",
+      "text": "The Wabash had shops at Ashley. By 1929 they were shrinking and the town was short of money. It sold its school to the township.",
+      "photo": null
+    },
+    {
+      "id": "jackson",
+      "stop": "Ashley-Hudson",
+      "plus": 2,
+      "title": "The other railroad",
+      "text": "The line from Fort Wayne to Jackson crosses here. Its last passenger trains ran on July 17, 1943. Now it carries only freight.",
+      "photo": null
+    },
+    {
+      "id": "grade",
+      "stop": "Ashley-Hudson",
+      "plus": 4.3,
+      "title": "The second try",
+      "text": "In 1873 another company graded a railroad through here and never finished it. The Wabash was built along nearly the same path nineteen years later.",
+      "photo": null
+    },
+    {
+      "id": "lake",
+      "stop": "Hamilton",
+      "plus": -1.7,
+      "title": "Water for Fort Wayne",
+      "text": "A Fort Wayne company once owned Hamilton Lake and planned to store the city’s water in it. The plan failed. Cottages came instead.",
+      "photo": null
+    }
+  ],
+  "end": {
+    "id": "end",
+    "title": "You are at Hamilton",
+    "text": "It is 11:16. The train goes on to Montpelier, Ohio. A mixed train still stopped here in 1951. By May 1961 it was gone from the timetable.",
+    "photo": null
+  },
+  "lakes": [
+    {
+      "name": "Hamilton Lake",
+      "at": [
+        7232,
+        10125
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "text": "Jackson line",
+      "at": [
+        -1480,
+        9500
+      ],
+      "up": 10
+    },
+    {
+      "text": "Hudson",
+      "at": [
+        -6444,
+        12438
+      ],
+      "up": 14
+    },
+    {
+      "text": "Ashley",
+      "at": [
+        -5234,
+        13147
+      ],
+      "up": 14
+    }
+  ],
+  "props": [],
+  "about": [
+    "The times are the railroad’s own. They come from a timetable dated October 29, 1944, printed in the <i>Official Guide</i> of 1945. The half-minute stop is a guess.",
+    "The track, country roads, houses, woods, and lakes follow maps of about 1940. Hills come from today’s elevation maps and are drawn twice as tall as life. Ashley-Hudson and Hamilton stations are placed by the railroad’s mileage.",
+    "The fields and barns are drawn to suit the time, not from records. So are the stations, the engine, the freight cars, and the coach. Which side of the track each station stood on is not known."
+  ],
+  "sources": [
+    "Morley, Harvey W., ed. 1956. <i>The 1955 History, Complete County Atlas, Pictorial and Biographical Album of Steuben County, Indiana</i>.",
+    "<i>Official Guide of the Railways</i>. 1945. Wabash Railroad, table dated October 29, 1944.",
+    "Steuben County atlas. 2026. Map data and local histories gathered by Spencer Ferrier."
+  ]
+}

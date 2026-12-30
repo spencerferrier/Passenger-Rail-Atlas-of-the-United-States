@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Steuben by Rail</title>
+<meta name="claude:search" content="Four interactive 3D train rides across Steuben County, Indiana. The Fort Wayne and Jackson line in 1909, the Valley Line in 1916, the Lake James electric cars in 1913, and the Wabash mixed train in 1944. Watch from above, from beside the track, or from a window seat, and read a short story at each place. A local history map and train simulator in cream, ink and brick red.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ride four historic railways across Steuben County, Indiana, in 1909, 1913, 1916, and 1944."><meta property="og:title" content="Steuben by Rail"><meta property="og:type" content="website"><meta property="og:description" content="Ride four historic railways across Steuben County, Indiana."><meta property="og:url" content="https://spencerferrier.github.io/Passenger-Rail-Atlas-of-the-United-States/steuben/"><meta property="og:image" content="https://spencerferrier.github.io/Passenger-Rail-Atlas-of-the-United-States/steuben/ticket.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A 1909 steam train passing the station and signal tower at Steubenville, Indiana"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23A23B2A'/%3E%3Cpath d='M0 11 16 5' stroke='%23E9E2D0' stroke-width='2'/%3E%3C/svg%3E"><link rel="stylesheet" href="ride.css"></head>
+<body data-screen="load" data-view="above">
+<div id="scene"></div><svg id="map" role="img" aria-label="Map of Steuben County with the four railways and their stops"></svg><div id="labels" aria-hidden="true"></div><div id="window" aria-hidden="true"></div>
+<main id="start"><div id="pick"><h1>Steuben by Rail</h1><p id="lead">Pick a line and ride it.</p><a id="home" href="../" hidden>Back to the atlas</a>
+<div id="rides" role="radiogroup" aria-label="Rides"></div>
+<div id="about-ride" aria-live="polite"><p id="line"></p><p id="day"></p><p id="table"></p></div></div><div id="go"><button id="board" class="big" type="button" disabled>Laying track</button></div></main>
+<section id="hud" aria-label="Your train"><p id="clock"></p><p id="next"></p><p id="mph"></p></section>
+<section id="panel" aria-label="The ride">
+  <article id="card" aria-live="polite"><button id="photo" type="button" hidden><img alt=""></button><div><h2 id="ct"></h2><p id="cx"></p><p id="cr" hidden></p></div></article>
+  <div id="strip"><div id="ticks" aria-hidden="true"></div><input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Place along the line"></div>
+  <div id="ctl"><button id="play" type="button">Pause</button><button id="rate" type="button" aria-label="Speed of the trip"></button><div class="seg" role="group" aria-label="View"><button type="button" data-v="above">Above</button><button type="button" data-v="beside">Beside</button><button type="button" data-v="seat">Window</button></div><button id="side" type="button">Other side</button><button id="sound" type="button" aria-pressed="false">Sound</button><span class="end"><button id="home" type="button">All rides</button><button id="about" type="button">About</button></span></div>
+</section>
+<dialog id="large"><img alt=""><p></p><form method="dialog"><button class="big">Close</button></form></dialog>
+<dialog id="real"><h2 tabindex="-1" autofocus>About this ride</h2><div id="facts"></div><p>If you have a photograph or a story about one of these stops, it belongs here.</p><h3>Sources</h3><div id="sources"></div><form method="dialog"><button class="big">Close</button></form></dialog>
+<noscript>This ride needs JavaScript.</noscript>
+<script type="module" src="main.js"></script></body></html>

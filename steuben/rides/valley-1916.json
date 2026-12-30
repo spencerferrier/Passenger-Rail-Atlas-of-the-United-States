@@ -1,0 +1,291 @@
+{
+  "title": "The Valley Line, 1916",
+  "menu": "Orland to North Metz",
+  "line": "St. Joseph Valley Railway",
+  "date": "Summer 1916",
+  "train": "Motor coach",
+  "railroad": "St. Joseph Valley Railway",
+  "lead": "Cross the county from west to east on the railroad a patent salve paid for.",
+  "timed": false,
+  "speed": 26,
+  "season": "summer",
+  "kind": "motor",
+  "ground": "ground-1910.jpg",
+  "rates": {
+    "above": 10,
+    "beside": 6,
+    "seat": 3
+  },
+  "stops": [
+    {
+      "name": "Orland",
+      "lonlat": [
+        -85.17125,
+        41.72764
+      ],
+      "depotSide": "left",
+      "size": [
+        22,
+        40
+      ]
+    },
+    {
+      "name": "Lake Gage",
+      "lonlat": [
+        -85.10617,
+        41.70644
+      ],
+      "depotSide": "right",
+      "size": [
+        10,
+        12
+      ]
+    },
+    {
+      "name": "Inverness",
+      "lonlat": [
+        -85.0919,
+        41.70041
+      ],
+      "depotSide": "right",
+      "size": [
+        15,
+        50
+      ]
+    },
+    {
+      "name": "Crooked Lake",
+      "at": [
+        -3305,
+        -3995
+      ],
+      "depotSide": "right",
+      "size": [
+        10,
+        12
+      ]
+    },
+    {
+      "name": "Angola Junction",
+      "at": [
+        -64,
+        -430
+      ],
+      "depotSide": "right",
+      "size": [
+        18,
+        80
+      ]
+    },
+    {
+      "name": "Ellis",
+      "lonlat": [
+        -84.91572,
+        41.63603
+      ],
+      "depotSide": "right",
+      "size": [
+        10,
+        12
+      ]
+    },
+    {
+      "name": "Berlien",
+      "lonlat": [
+        -84.87719,
+        41.63659
+      ],
+      "depotSide": "left",
+      "size": [
+        20,
+        73
+      ]
+    },
+    {
+      "name": "North Metz",
+      "lonlat": [
+        -84.8386,
+        41.63781
+      ],
+      "depotSide": "left",
+      "size": [
+        10,
+        12
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "salve",
+      "stop": "Orland",
+      "plus": 0,
+      "title": "A salve paid for it",
+      "text": "Herbert Bucklen made his fortune selling Arnica Salve. He dreamed of electric cars all the way from Chicago to Toledo. This line is as much of it as he built.",
+      "photo": null
+    },
+    {
+      "id": "orland",
+      "stop": "Orland",
+      "plus": 1.4,
+      "title": "Two depots in Orland",
+      "text": "Trains reached Orland in May 1907. Fewer than three hundred people live there, yet it is the only place on the line with one depot for passengers and another for freight.",
+      "photo": null
+    },
+    {
+      "id": "gage",
+      "stop": "Lake Gage",
+      "plus": -0.35,
+      "title": "No need to wave",
+      "text": "For years you had to flag down a train at Lake Gage. Since 1915 it has been a regular stop. The shelter is ten feet by twelve.",
+      "photo": null
+    },
+    {
+      "id": "inverness",
+      "stop": "Inverness",
+      "plus": -0.1,
+      "title": "Streets on a map",
+      "text": "A map of 1912 shows a whole grid of streets at Inverness. Nobody ever laid them out. There is a depot, a coal yard, and a stock yard.",
+      "photo": null
+    },
+    {
+      "id": "crooked",
+      "stop": "Crooked Lake",
+      "plus": -0.8,
+      "title": "Get off for the beach",
+      "text": "In summer the cars stop at a shelter beside the Beach Hotel. People have been buying lots on Crooked Lake since 1888.",
+      "photo": {
+        "file": "photos/crooked-lake-station.jpg",
+        "alt": "The Valley Line station at Crooked Lake, across from the Beach Hotel, about 1910 to 1915.",
+        "credit": "Indiana Album, Harley Sheets Collection.",
+        "focus": "20% 40%"
+      }
+    },
+    {
+      "id": "cross",
+      "stop": "Crooked Lake",
+      "plus": 1.2,
+      "title": "Two lines that never met",
+      "text": "The Lake James electric cars cross this track just ahead. The two railways never traded a car.",
+      "photo": null
+    },
+    {
+      "id": "junction",
+      "stop": "Angola Junction",
+      "plus": -0.35,
+      "title": "Angola paid to be here",
+      "text": "Angola raised $50,000 to bring this line in. Street cars have met the trains here since 1907 and carried people down to the public square.",
+      "photo": null
+    },
+    {
+      "id": "under",
+      "stop": "Angola Junction",
+      "plus": 0.02,
+      "title": "Under the other railroad",
+      "text": "This track dips beneath the Jackson line and Wayne Street. Until May 1909 the two railroads crossed on the level.",
+      "photo": null
+    },
+    {
+      "id": "ellis",
+      "stop": "Ellis",
+      "plus": -0.8,
+      "title": "Not in the timetable",
+      "text": "Ellis has a shelter beside the track. No timetable ever listed it.",
+      "photo": null
+    },
+    {
+      "id": "berlien",
+      "stop": "Berlien",
+      "plus": -0.6,
+      "title": "Twelve lots",
+      "text": "Bucklen laid out twelve lots here in 1912 and named the village for Aaron Berlien. It has a depot, stock pens, and a grain elevator.",
+      "photo": null
+    }
+  ],
+  "end": {
+    "id": "end",
+    "title": "You are at North Metz",
+    "text": "The track goes on to Columbia, Ohio, and stops twelve miles short of the next electric line. On December 30, 1916, a freight train struck a stopped coach at Inverness and three people died. Trains here ended on March 31, 1918.",
+    "photo": null
+  },
+  "lakes": [
+    {
+      "name": "Lake Gage",
+      "at": [
+        -9500,
+        -6450
+      ]
+    },
+    {
+      "name": "Crooked Lake",
+      "at": [
+        -4309,
+        -3203
+      ]
+    },
+    {
+      "name": "Lake James",
+      "at": [
+        -2063,
+        -5683
+      ]
+    },
+    {
+      "name": "Center Lake",
+      "at": [
+        -950,
+        -850
+      ]
+    },
+    {
+      "name": "Pigeon Lake",
+      "at": [
+        4700,
+        430
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "text": "Jackson line",
+      "at": [
+        1150,
+        -2500
+      ],
+      "up": 10
+    },
+    {
+      "text": "Lake James electric cars",
+      "at": [
+        -1560,
+        -1500
+      ],
+      "up": 10
+    }
+  ],
+  "props": [
+    {
+      "kind": "elevator",
+      "stop": "Berlien",
+      "along": 55,
+      "off": 18
+    },
+    {
+      "kind": "hotel",
+      "stop": "Crooked Lake",
+      "along": 45,
+      "off": -48
+    }
+  ],
+  "about": [
+    "No timetable with times for this line has turned up yet, so the ride shows miles and gives no clock. The coach’s speed is a guess. Whether one coach ran straight through Angola is not known.",
+    "The track follows the old bed. About fourteen miles of it still show on the ground, and the rest is joined by eye. Hills come from today’s elevation maps and are drawn twice as tall as life. Lakes are drawn as they were about 1910. Country roads and farmhouses follow the county atlas of 1880.",
+    "The depots at Orland, Lake Gage, Inverness, Angola, and Berlien are the size the records give. Their looks, and the shelters at Crooked Lake, Ellis, and North Metz, are drawn to suit. The railway’s cars were said to be painted Pullman green.",
+    "The fields, trees, barns, and town buildings are drawn to suit the time, not from records. So are the hotel, the elevator, the bridge, and the shape of the coach."
+  ],
+  "sources": [
+    "Berndt, Craig J. 2022. <i>The St. Joseph Valley Railroad System in Indiana and Ohio, 1903 to 1918</i>. Kendallville, IN: KPC Media.",
+    "Indiana Album. n.d. “The Valley Line Station, Crooked Lake, Ind.” Postcard. Harley Sheets Collection.",
+    "Sims, Newell LeRoy. 1912. <i>A Hoosier Village</i>. New York: Columbia University.",
+    "Steuben County atlas. 2026. Map data and local histories gathered by Spencer Ferrier."
+  ]
+}
