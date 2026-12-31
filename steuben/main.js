@@ -68,7 +68,7 @@ function ticks() {
 $('play').onclick = () => { if (S.t >= R.trip.end) { S.t = 0; S.cut = true; S.play = true; } else S.play = !S.play; ui(); };
 $('rate').onclick = () => { S.rate[S.view] = RATES[(RATES.indexOf(S.rate[S.view]) + 1) % RATES.length]; ui(); };
 document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { S.view = b.dataset.v; S.yaw = S.pitch = 0; S.zoom = 1; S.cut = true; ui(); });
-$('side').onclick = () => { S.side *= -1; S.yaw = 0; S.cut = true; }; $('sound').onclick = () => $('sound').setAttribute('aria-pressed', sound.toggle()); $('home').hidden = !document.referrer.startsWith(new URL('../', location.href).href) ; // only for readers who came from the atlas cover
+$('side').onclick = () => { S.side *= -1; S.yaw = 0; S.cut = true; }; $('sound').onclick = () => $('sound').setAttribute('aria-pressed', sound.toggle()); $('up').hidden = !document.referrer.startsWith(new URL('../', location.href).href) ; // only for readers who came from the atlas cover
 $('about').onclick = () => $('real').showModal(); $('photo').onclick = () => { const p = S.card.photo, i = $('large').firstChild; i.src = p.file; i.alt = p.alt; $('large').querySelector('p').textContent = p.alt + ' ' + p.credit; if (S.play) $('play').click(); $('large').showModal(); };
 $('scrub').oninput = e => { const want = R.X0 + e.target.value / 1000 * (R.X1 - R.X0); let a = 0, b = R.trip.end; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (R.trip.state(m).s < want) a = m; else b = m; } S.t = b; S.cut = true; ui(); };
 $('board').onclick = () => { document.body.dataset.screen = 'ride'; S.t = 0; S.play = true; S.cut = true; S.card = null; ui(); ticks(); $('play').focus({ preventScroll: true }); };

@@ -43,15 +43,12 @@
     },
     {
       "name": "Inverness",
-      "lonlat": [
-        -85.0919,
-        41.70041
-      ],
-      "depotSide": "right",
-      "size": [
-        15,
-        50
-      ]
+      "mile": 6.3215,
+      "depot": {
+        "style": "inverness",
+        "mile": 6.3215,
+        "off": 6.9
+      }
     },
     {
       "name": "Crooked Lake",
@@ -279,11 +276,12 @@
   "about": [
     "No timetable with times for this line has turned up yet, so the ride shows miles and gives no clock. The coach’s speed is a guess. Whether one coach ran straight through Angola is not known.",
     "The track follows the old bed. About fourteen miles of it still show on the ground, and the rest is joined by eye. Hills come from today’s elevation maps and are drawn twice as tall as life. Lakes are drawn as they were about 1910. Country roads and farmhouses follow the county atlas of 1880.",
-    "The depots at Orland, Lake Gage, Inverness, Angola, and Berlien are the size the records give. Their looks, and the shelters at Crooked Lake, Ellis, and North Metz, are drawn to suit. The railway’s cars were said to be painted Pullman green.",
+    "The depots at Orland, Lake Gage, Inverness, Angola, and Berlien are the size the records give. The one at Inverness is drawn from a photograph of October 1912, and it stands on the side of the track shown there. The looks of the others, and the shelters at Crooked Lake, Ellis, and North Metz, are drawn to suit. The railway’s cars were said to be painted Pullman green.",
     "The fields, trees, barns, and town buildings are drawn to suit the time, not from records. So are the hotel, the elevator, the bridge, and the shape of the coach."
   ],
   "sources": [
     "Berndt, Craig J. 2022. <i>The St. Joseph Valley Railroad System in Indiana and Ohio, 1903 to 1918</i>. Kendallville, IN: KPC Media.",
+    "Hoosier Valley Railroad Museum. n.d. “St. Joseph Valley Lines, Inverness, Indiana.” Photograph. Bob Albert Collection.",
     "Indiana Album. n.d. “The Valley Line Station, Crooked Lake, Ind.” Postcard. Harley Sheets Collection.",
     "Sims, Newell LeRoy. 1912. <i>A Hoosier Village</i>. New York: Columbia University.",
     "Steuben County atlas. 2026. Map data and local histories gathered by Spencer Ferrier."
